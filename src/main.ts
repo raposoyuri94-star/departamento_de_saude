@@ -30,6 +30,7 @@ function setState(state: "entrance" | "opening" | "card") {
   main.dataset.state = state;
   gift.inert = state !== "entrance";
   card.hidden = state !== "card";
+  replay.hidden = state !== "card";
 }
 let flipTimer: number;
 gift.onclick = () => {
