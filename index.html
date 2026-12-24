@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um presente de Natal para ti</title>
+  </head>
+  <body>
+    <div id="forest" aria-hidden="true"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div id="lights" aria-hidden="true"></div>
+    <main data-state="entrance">
+      <button id="gift" aria-label="Clica para abrir o presente de Natal">
+        <svg aria-hidden="true" viewBox="0 0 360 310">
+          <defs>
+            <linearGradient id="red" x2=".95" y2=".3">
+              <stop stop-color="#a30c22" />
+              <stop offset=".12" stop-color="#ed2435" />
+              <stop offset=".5" stop-color="#ce102a" />
+              <stop offset=".92" stop-color="#af0822" />
+              <stop offset="1" stop-color="#79091a" />
+            </linearGradient>
+            <linearGradient id="gold">
+              <stop stop-color="#bc6313" />
+              <stop offset=".1" stop-color="#ffd064" />
+              <stop offset=".32" stop-color="#fff1a2" />
+              <stop offset=".72" stop-color="#f6af34" />
+              <stop offset=".92" stop-color="#ffdf80" />
+              <stop offset="1" stop-color="#ba590c" />
+            </linearGradient>
+            <linearGradient id="fold" x2=".2" y2="1">
+              <stop stop-color="#fff5b6" />
+              <stop offset=".35" stop-color="#ffc64d" />
+              <stop offset=".76" stop-color="#b85509" />
+              <stop offset="1" stop-color="#ffe284" />
+            </linearGradient>
+            <pattern
+              id="print"
+              width="52"
+              height="52"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                fill="#ffdb96"
+                d="M13 3Q14 12 21 13Q14 14 13 23Q12 14 5 13Q12 12 13 3"
+              />
+              <circle cx="39" cy="39" r="2" fill="#ffe2a9" />
+            </pattern>
+            <g id="loop" stroke="#ffcf66">
+              <path
+                fill="url(#fold)"
+                d="M180 114Q74 117 78 78Q86 5 138 55Q165 82 180 114Z"
+              />
+              <path fill="#913903" d="M171 110Q94 107 86 86Q83 49 171 110" />
+              <path
+                fill="url(#gold)"
+                d="M174 110Q138 99 105 96Q131 112 174 110"
+              />
+            </g>
+            <path
+              id="star"
+              fill="#ffe5a1"
+              d="M0 -16Q1 -1 11 0Q1 1 0 16Q-1 1 -11 0Q-1 -1 0 -16"
+            />
+          </defs>
+          <g class="stars">
+            <use href="#star" x="33" y="91" />
+            <use href="#star" x="298" y="32" />
+            <use href="#star" x="339" y="191" />
+            <use href="#star" x="96" y="9" transform="scale(.65)" />
+            <use href="#star" transform="translate(17 221) scale(.55)" />
+            <use href="#star" transform="translate(318 75) scale(.45)" />
+          </g>
+          <rect
+            x="66"
+            y="133"
+            width="228"
+            height="163"
+            rx="8"
+            fill="url(#red)"
+          />
+          <rect
+            x="66"
+            y="133"
+            width="228"
+            height="163"
+            fill="url(#print)"
+            opacity=".64"
+          />
+          <path fill="url(#gold)" d="M158 134h44v162h-44z" />
+          <g id="lid">
+            <path fill="#480014" opacity=".35" d="M66 150h228v19H66z" />
+            <rect
+              x="54"
+              y="109"
+              width="252"
+              height="51"
+              rx="6"
+              fill="url(#red)"
+              stroke="#ff6461"
+            />
+            <rect
+              x="54"
+              y="109"
+              width="252"
+              height="51"
+              fill="url(#print)"
+              opacity=".7"
+            />
+            <path fill="url(#gold)" d="M155 109h50v51h-50z" />
+            <use href="#loop" />
+            <use href="#loop" transform="translate(360) scale(-1 1)" />
+            <rect
+              x="158"
+              y="85"
+              width="44"
+              height="29"
+              rx="10"
+              fill="url(#gold)"
+            />
+            <path
+              stroke="#ffe49b"
+              fill="none"
+              stroke-width="2"
+              d="M197 106Q236 112 247 148"
+            />
+            <g transform="translate(247 146) rotate(-18)">
+              <path fill="#fff1ca" d="M0 -7L21 8V57H-21V8Z" />
+              <circle r="3" cy="3" fill="#943421" />
+              <path
+                fill="#c91530"
+                d="M0 42C-31 20 -6 15 0 26C6 15 31 20 0 42"
+              />
+            </g>
+          </g>
+        </svg>
+        <span id="hint">Clica para abrir</span>
+      </button>
+      <div id="burst" aria-hidden="true"></div>
+      <article hidden>
+        <div id="flip">
+          <section id="cover">
+            <svg viewBox="0 0 100 110" aria-hidden="true">
+              <path
+                fill="#d69d38"
+                d="M50 0l3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1zM46 90h8v18h-8z"
+              />
+              <path
+                fill="#126048"
+                d="M50 22L26 52H36L17 74H30L7 97H93L70 74H83L64 52H74Z"
+              />
+              <path
+                stroke="#ffdb83"
+                stroke-width="3"
+                fill="none"
+                d="M34 43Q43 54 64 55M27 63Q47 77 75 77"
+              />
+              <g fill="#ec4143">
+                <circle cx="48" cy="40" r="4" />
+                <circle cx="54" cy="64" r="4" />
+                <circle cx="37" cy="84" r="4" />
+                <circle cx="67" cy="88" r="4" />
+              </g>
+            </svg>
+            <h1>Feliz<br />Natal</h1>
+          </section>
+          <section id="inside" aria-hidden="true" tabindex="-1">
+            <h2></h2>
+            <p></p>
+            <div id="sign-off"></div>
+            <strong></strong>
+          </section>
+        </div>
+        <button id="replay" aria-label="Rever o cartão de Natal">
+          ↻ &nbsp;Rever
+        </button>
+      </article>
+    </main>
+    <button
+      id="music"
+      hidden
+      aria-label="Música de fundo"
+      aria-pressed="false"
+    >
+      Música desligada
+    </button>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
