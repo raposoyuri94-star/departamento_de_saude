@@ -66,6 +66,7 @@ replay.onclick = () => {
 const music = document.querySelector<HTMLButtonElement>("#music")!;
 if (config.musicPath) {
   const track = new Audio(config.musicPath);
+  track.preload = "none";
   track.loop = true;
   track.volume = 0.3;
   music.hidden = false;
