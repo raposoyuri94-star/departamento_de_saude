@@ -221,6 +221,26 @@ button:focus-visible {
     opacity: 0;
   }
 }
+#tree {
+  position: absolute;
+  height: min(91svh, 900px);
+  width: min(100vw, 75svh, 720px);
+  bottom: 1svh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+[data-state="card"] #tree {
+  opacity: 1;
+}
+@media (min-width: 760px), (orientation: landscape) {
+  #tree {
+    transform: translateX(max(-23vw, -34svh, -290px));
+  }
+  article {
+    left: min(14vw, 18svh, 160px);
+  }
+}
 article {
   position: relative;
   width: min(86vw, 410px, 58svh);
@@ -275,8 +295,9 @@ strong {
 }
 #inside {
   overflow: auto;
-  font-size: clamp(16px, min(4.8vw, 2.6svh), 21px);
-  line-height: 1.52;
+  font-size: clamp(16px, min(4.5vw, 2.5svh), 20px);
+  line-height: 1.35;
+  padding: 7%;
 }
 #inside > * {
   max-width: 100%;
@@ -343,9 +364,25 @@ strong {
     pointer-events: auto;
   }
 }
+@media (max-width: 759px) and (orientation: portrait) {
+  .branches {
+    transform-origin: top center;
+    transform: scale(1.6, 0.85);
+  }
+  article {
+    height: min(60svh, 540px);
+    top: 3svh;
+  }
+  #inside {
+    line-height: 1.27;
+  }
+  #replay {
+    top: calc(100% + 5svh);
+  }
+}
 @media (max-height: 480px) {
   article {
-    width: min(80vw, 400px);
+    width: min(62vw, 400px);
   }
   #replay {
     top: 100%;
