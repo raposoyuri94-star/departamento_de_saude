@@ -414,3 +414,14 @@ strong {
     margin-bottom: 4px;
   }
 }
+.institution {
+  text-align: center;
+  white-space: pre-line;
+  font-size: 0.8em;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+#cover .institution {
+  margin: 0 0 6%;
+  letter-spacing: 0.04em;
+}

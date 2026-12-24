@@ -20,6 +20,7 @@ inside.querySelector("h2")!.textContent = "Olá, " + name + "!";
 inside.querySelector("p")!.textContent = config.message;
 inside.querySelector("#sign-off")!.textContent = config.signOff;
 inside.querySelector("strong")!.textContent = config.senderName;
+document.querySelectorAll(".institution").forEach((el) => (el.textContent = config.institution));
 if (matchMedia("(pointer: coarse)").matches) {
   document.querySelector("#hint")!.textContent = "Toca para abrir";
   gift.setAttribute("aria-label", "Toca para abrir o presente de Natal");
@@ -66,18 +67,39 @@ replay.onclick = () => {
 const music = document.querySelector<HTMLButtonElement>("#music")!;
 if (config.musicPath) {
   const track = new Audio(config.musicPath);
-  track.preload = "none";
+  track.preload = "auto";
   track.loop = true;
   track.volume = 0.3;
   music.hidden = false;
-  music.onclick = async () => {
-    try {
-      if (track.paused) await track.play();
-      else track.pause();
-      music.textContent = track.paused ? "Música desligada" : "Música ligada";
-      music.setAttribute("aria-pressed", String(!track.paused));
-    } catch {
-      music.textContent = "Música indisponível";
+  let userPaused = false;
+  const label = () => {
+    music.textContent = track.paused ? "▶ Tocar música" : "⏸ Pausar música";
+    music.setAttribute("aria-pressed", String(!track.paused));
+  };
+  // pause() keeps the position, so play() resumes where it stopped.
+  const start = () => {
+    if (userPaused || !track.paused) return;
+    track.play().then(label, label);
+  };
+  track.onplay = track.onpause = label;
+  label();
+  start(); // browsers may block this until the first click/tap
+  const firstTouch = (e: Event) => {
+    if (e.target === music) return;
+    start();
+    removeEventListener("pointerdown", firstTouch);
+    removeEventListener("keydown", firstTouch);
+  };
+  addEventListener("pointerdown", firstTouch);
+  addEventListener("keydown", firstTouch);
+  music.onclick = (e) => {
+    e.stopPropagation();
+    if (track.paused) {
+      userPaused = false;
+      track.play().catch(() => (music.textContent = "Música indisponível"));
+    } else {
+      userPaused = true;
+      track.pause();
     }
   };
 }
